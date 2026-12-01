@@ -3,7 +3,7 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: 10
 - Integrantes:
   - Ashlee Soledispa
   - Roberto Manosalvas
