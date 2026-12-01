@@ -6,9 +6,7 @@
 - Grupo:
 - Integrantes:
   - Ashlee Soledispa
-  - 
-  - 
-  - 
+  - Roberto Manosalvas
 
 ## 2. Objetivo
 
@@ -52,7 +50,7 @@ tipo de pago con `instanceof`. Ahora recibe abstracciones (`OrderRepository`,
 `Payment`, `EmailSender` vía `OrderNotifier`) desde el exterior y las trata de
 forma uniforme. Esto permitió cambiar el repositorio por `ListOrderRepository`
 y probar con dobles sin tocar la lógica de procesamiento, manteniendo
-intactos los resultados de las ocho pruebas originales.
+intactos los resultados de las ocho pruebas originales y la salida del programa.
 
 ## 6. Instrucciones de ejecución
 
