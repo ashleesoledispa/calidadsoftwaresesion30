@@ -27,6 +27,17 @@ public class SolidScenariosTest {
         check("Immediate collects full amount", new CreditCardPayment().pay(9500) == 9500);
         check("Deferred collects nothing today", new DeferredPayment().pay(18000) == 0);
 
+        // SRP: factura con el mismo formato original
+        InvoiceGenerator invoices = new InvoiceGenerator();
+        check("Invoice format", invoices.generate(new Order("A01", 10000, "REGULAR"), 9500, 9500)
+                .equals("INVOICE A01 | total cents=9500 | collected cents=9500"));
+
+        // ISP: el notificador solo necesita EmailSender; se sustituye por un doble de prueba
+        StringBuilder sent = new StringBuilder();
+        EmailSender fakeEmail = message -> sent.append(message);
+        new OrderNotifier(fakeEmail).notifyConfirmation(new Order("A02", 20000, "PREMIUM"));
+        check("Email confirmation message", sent.toString().equals("Order confirmed: A02"));
+
         System.out.println("Passed: " + passed);
     }
 }
