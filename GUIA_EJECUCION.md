@@ -102,6 +102,30 @@ Passed: 8
 
 También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
 
+### 4.1. Escenarios adicionales (refactorización SOLID)
+
+Las comprobaciones nuevas (descuento VIP, contrato de pago, factura,
+notificación por correo y sustitución del repositorio) están en
+`test/SolidScenariosTest.java`. Después de compilar la aplicación:
+
+```sh
+javac -cp out -d out -sourcepath src test/SolidScenariosTest.java
+java -cp out SolidScenariosTest
+```
+
+| Escenario | Comportamiento esperado |
+|---|---|
+| VIP discount | 10000 centavos se convierten en 8000 |
+| Payment contract | Ambas modalidades devuelven un cobro entre 0 y el total |
+| Immediate / Deferred | Cobro de 9500 y de 0 centavos |
+| Invoice format | `INVOICE A01 \| total cents=9500 \| collected cents=9500` |
+| Email confirmation | Mensaje `Order confirmed: A02` |
+| Repositorios | Misma lógica con `MemoryOrderRepository` y `ListOrderRepository`, incluido pedido inexistente → `null` |
+
+Al finalizar correctamente, aparece `Passed: 19`.
+
+La salida de `java -cp out Main` no cambió respecto al proyecto inicial.
+
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
 ## 5. Configuración inicial de Git y GitHub
