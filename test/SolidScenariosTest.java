@@ -17,6 +17,16 @@ public class SolidScenariosTest {
         check("VIP discount 10000 -> 8000",
                 calculator.finalAmount(new Order("V1", 10000, "VIP")) == 8000);
 
+        // LSP: ambas modalidades cumplen el mismo contrato [0, amount]
+        Payment[] payments = { new CreditCardPayment(), new DeferredPayment() };
+        for (Payment p : payments) {
+            long collected = p.pay(9500);
+            check("Payment contract " + p.getClass().getSimpleName(),
+                    collected >= 0 && collected <= 9500);
+        }
+        check("Immediate collects full amount", new CreditCardPayment().pay(9500) == 9500);
+        check("Deferred collects nothing today", new DeferredPayment().pay(18000) == 0);
+
         System.out.println("Passed: " + passed);
     }
 }

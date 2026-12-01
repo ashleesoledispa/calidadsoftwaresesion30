@@ -10,12 +10,10 @@ public class OrderService {
 
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);
-        long collected;
-        if (payment instanceof DeferredPayment) {
-            collected = 0; // Current business rule: deferred payment is allowed.
-        } else {
-            collected = payment.pay(amount);
-        }
+        // LSP: sin instanceof; toda modalidad se trata igual a traves del contrato.
+        long collected = payment.pay(amount);
+        if (collected < 0 || collected > amount)
+            throw new IllegalStateException("Payment contract violated");
         repository.save(order);
         System.out.println(invoices.generate(order, amount, collected));
         notifier.notifyConfirmation(order);
