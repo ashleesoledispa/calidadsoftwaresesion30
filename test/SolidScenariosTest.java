@@ -53,6 +53,11 @@ public class SolidScenariosTest {
             check(name + ": stored regular order", service.findOrder("R1") == regular);
             check(name + ": stored deferred order", service.findOrder("R2") == premium);
             check(name + ": unknown order is null", service.findOrder("missing") == null);
+            // OCP: un tipo de cliente sin politica registrada no recibe descuento
+            Order other = new Order("R4", 10000, "OTHER");
+            check(name + ": unknown customer type, no discount",
+                    service.processOrder(other, new CreditCardPayment()) == 10000);
+            check(name + ": stored unknown-type order", service.findOrder("R4") == other);
         }
 
         System.out.println("Passed: " + passed);

@@ -121,8 +121,9 @@ java -cp out SolidScenariosTest
 | Invoice format | `INVOICE A01 \| total cents=9500 \| collected cents=9500` |
 | Email confirmation | Mensaje `Order confirmed: A02` |
 | Repositorios | Misma lógica con `MemoryOrderRepository` y `ListOrderRepository`, incluido pedido inexistente → `null` |
+| Tipo de cliente desconocido | Sin descuento (10000 centavos) en ambos repositorios |
 
-Al finalizar correctamente, aparece `Passed: 19`.
+Al finalizar correctamente, aparece `Passed: 23`.
 
 La salida de `java -cp out Main` no cambió respecto al proyecto inicial.
 

@@ -36,7 +36,7 @@ comportamiento funcional.
 | Funcionamiento con un repositorio alternativo | PASS (`ListOrderRepository`, incluido pedido inexistente → `null`) |
 
 Las comprobaciones adicionales son reproducibles con `test/SolidScenariosTest.java`
-(Passed: 19). Ver `GUIA_EJECUCION.md`, sección 4.1.
+(Passed: 23). Ver `GUIA_EJECUCION.md`, sección 4.1.
 
 En `OrderManagementTest` solo se adaptó la inicialización de `OrderService`
 al nuevo constructor (DIP); las ocho comprobaciones y sus resultados
