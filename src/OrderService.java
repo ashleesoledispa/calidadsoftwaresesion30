@@ -1,12 +1,22 @@
 /**
- * SRP: OrderService solo coordina el flujo del pedido.
- * La facturacion y la notificacion se delegan a clases especializadas.
+ * SRP: OrderService solo coordina el flujo del pedido; la facturacion
+ *      y la notificacion se delegan a clases especializadas.
+ * DIP: depende de la abstraccion OrderRepository y recibe todas sus
+ *      dependencias desde el exterior (inyeccion por constructor).
  */
 public class OrderService {
-    private final MemoryOrderRepository repository = new MemoryOrderRepository();
-    private final DiscountCalculator discounts = new DiscountCalculator();
-    private final InvoiceGenerator invoices = new InvoiceGenerator();
-    private final OrderNotifier notifier = new OrderNotifier(new EmailNotification());
+    private final OrderRepository repository;
+    private final DiscountCalculator discounts;
+    private final InvoiceGenerator invoices;
+    private final OrderNotifier notifier;
+
+    public OrderService(OrderRepository repository, DiscountCalculator discounts,
+                        InvoiceGenerator invoices, OrderNotifier notifier) {
+        this.repository = repository;
+        this.discounts = discounts;
+        this.invoices = invoices;
+        this.notifier = notifier;
+    }
 
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);

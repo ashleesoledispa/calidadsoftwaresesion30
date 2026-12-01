@@ -38,6 +38,23 @@ public class SolidScenariosTest {
         new OrderNotifier(fakeEmail).notifyConfirmation(new Order("A02", 20000, "PREMIUM"));
         check("Email confirmation message", sent.toString().equals("Order confirmed: A02"));
 
+        // DIP: la misma logica de OrderService funciona con ambos repositorios
+        OrderRepository[] repositories = { new MemoryOrderRepository(), new ListOrderRepository() };
+        for (OrderRepository repository : repositories) {
+            String name = repository.getClass().getSimpleName();
+            OrderService service = new OrderService(repository, new DiscountCalculator(),
+                    new InvoiceGenerator(), new OrderNotifier(new EmailNotification()));
+            Order regular = new Order("R1", 10000, "REGULAR");
+            Order premium = new Order("R2", 20000, "PREMIUM");
+            Order vip = new Order("R3", 10000, "VIP");
+            check(name + ": immediate payment", service.processOrder(regular, new CreditCardPayment()) == 9500);
+            check(name + ": deferred payment", service.processOrder(premium, new DeferredPayment()) == 0);
+            check(name + ": VIP immediate payment", service.processOrder(vip, new CreditCardPayment()) == 8000);
+            check(name + ": stored regular order", service.findOrder("R1") == regular);
+            check(name + ": stored deferred order", service.findOrder("R2") == premium);
+            check(name + ": unknown order is null", service.findOrder("missing") == null);
+        }
+
         System.out.println("Passed: " + passed);
     }
 }
